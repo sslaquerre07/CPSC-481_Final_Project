@@ -23,6 +23,7 @@ import {
   emptyAdvancedFilters,
 } from './advancedSearchTypes'
 import { filterJobs, formatDate, getActiveFilterLabels } from './utils'
+import { selectApplications } from '../../../store/applications/selectors'
 
 const jobColumns: SortableTableColumn<Job>[] = [
   {
@@ -71,6 +72,7 @@ const jobColumns: SortableTableColumn<Job>[] = [
 
 function CurrentPostingsPage() {
   const jobs = useAppSelector(selectJobs)
+  const applications = useAppSelector(selectApplications)
   const { job_preferences: preferences } = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
@@ -84,8 +86,18 @@ function CurrentPostingsPage() {
   const activeFilterLabels = getActiveFilterLabels(appliedFilters)
 
   const filteredJobs = useMemo(
-    () => filterJobs(jobs, query, appliedFilters),
-    [jobs, query, appliedFilters],
+    () =>
+      filterJobs(
+        jobs.filter(
+          (job) =>
+            !applications.some(
+              (application) => application.jobId === job.id,
+            ),
+        ),
+        query,
+        appliedFilters,
+      ),
+    [applications, jobs, query, appliedFilters],
   )
 
   const openAdvancedSearch = () => {

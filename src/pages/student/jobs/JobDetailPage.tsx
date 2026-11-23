@@ -8,15 +8,21 @@ import JobDescriptionSection from './JobDescriptionSection'
 import JobDetailHeader from './JobDetailHeader'
 import ExternalApplicationDialog from './ExternalApplicationDialog'
 import PostingDetailsSection from './PostingDetailsSection'
+import ApplicationSubmittedDialog from './ApplicationSubmittedDialog'
+import { selectApplicationByJobId } from '../../../store/applications/selectors'
 
 function JobDetailPage() {
   const [isExternalApplicationDialogOpen, setExternalApplicationDialogOpen] =
     useState(false)
+  const [isSubmittedDialogOpen, setSubmittedDialogOpen] = useState(false)
   const { jobId } = useParams()
   const job = useAppSelector((state) =>
     jobId ? selectJobById(state, jobId) : undefined,
   )
   const dispatch = useAppDispatch()
+  const application = useAppSelector((state) =>
+    jobId ? selectApplicationByJobId(state, jobId) : undefined,
+  )
 
   if (!job) {
     return <Navigate to="/student/current-postings" replace />
@@ -35,11 +41,18 @@ function JobDetailPage() {
         job={job}
         onToggleSaved={() => dispatch(toggleSaved(job.id))}
         onExternalApply={() => setExternalApplicationDialogOpen(true)}
+        hasApplied={Boolean(application)}
       />
       <ExternalApplicationDialog
         job={job}
         open={isExternalApplicationDialogOpen}
         onClose={() => setExternalApplicationDialogOpen(false)}
+        onApplied={() => setSubmittedDialogOpen(true)}
+      />
+      <ApplicationSubmittedDialog
+        job={job}
+        open={isSubmittedDialogOpen}
+        onClose={() => setSubmittedDialogOpen(false)}
       />
       <Box
         sx={{

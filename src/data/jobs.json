@@ -76,5 +76,135 @@
     ],
     "jobTags": ["Part-Time", "Hybrid"],
     "requiredDocuments": ["Resume", "Cover Letter"]
+  },
+  {
+    "id": "job-d",
+    "title": "Data Reporting Analyst",
+    "type": "Full-Time",
+    "company": "Northstar Analytics",
+    "postingDate": "2026-10-02",
+    "applicationDeadline": "2026-11-21",
+    "location": "Vancouver",
+    "saved": false,
+    "program": "Statistics",
+    "yearOfStudy": "4th",
+    "minimumPay": 27,
+    "requiresWorkPermit": false,
+    "quickApply": false,
+    "description": [
+      "Build recurring reports that summarize customer trends and operational performance.",
+      "Partner with analysts and team leads to document insights and improve reporting workflows."
+    ],
+    "qualifications": [
+      "Experience with spreadsheets and basic SQL queries.",
+      "Ability to explain data clearly to nontechnical audiences.",
+      "Strong attention to numerical accuracy."
+    ],
+    "jobTags": ["Full-Time", "Data"],
+    "requiredDocuments": ["Resume", "Transcript"]
+  },
+  {
+    "id": "job-e",
+    "title": "UX Research Assistant",
+    "type": "Internship",
+    "company": "Brightpath Studio",
+    "postingDate": "2026-10-04",
+    "applicationDeadline": "2026-11-28",
+    "location": "Calgary",
+    "saved": true,
+    "program": "Design",
+    "yearOfStudy": "3rd",
+    "minimumPay": 21,
+    "requiresWorkPermit": false,
+    "quickApply": true,
+    "description": [
+      "Support interview planning and synthesis for a team designing digital products.",
+      "Prepare research summaries and help maintain a searchable findings library."
+    ],
+    "qualifications": [
+      "Interest in user research and human-centered design.",
+      "Organized approach to notes and qualitative findings.",
+      "Clear written presentation skills."
+    ],
+    "jobTags": ["Internship", "Hybrid", "Research"],
+    "requiredDocuments": ["Resume", "Cover Letter"]
+  },
+  {
+    "id": "job-f",
+    "title": "Environmental Field Technician",
+    "type": "Part-Time",
+    "company": "Prairie Restoration Group",
+    "postingDate": "2026-10-01",
+    "applicationDeadline": "2026-11-18",
+    "location": "Lethbridge",
+    "saved": false,
+    "program": "Environmental Science",
+    "yearOfStudy": "Graduate",
+    "minimumPay": 22,
+    "requiresWorkPermit": true,
+    "quickApply": false,
+    "description": [
+      "Collect field observations and samples for habitat restoration projects.",
+      "Maintain equipment logs and assist the project lead with quality checks."
+    ],
+    "qualifications": [
+      "Comfortable working outdoors in changing conditions.",
+      "Basic field-sampling and recordkeeping skills.",
+      "Valid driver's license and reliable transportation."
+    ],
+    "jobTags": ["Part-Time", "Field Work"],
+    "requiredDocuments": ["Resume", "Transcript"]
+  },
+  {
+    "id": "job-g",
+    "title": "Software Quality Co-op",
+    "type": "Internship",
+    "company": "Redwood Systems",
+    "postingDate": "2026-10-05",
+    "applicationDeadline": "2026-12-01",
+    "location": "Toronto",
+    "saved": true,
+    "program": "Computer Science",
+    "yearOfStudy": "3rd",
+    "minimumPay": 25,
+    "requiresWorkPermit": true,
+    "quickApply": true,
+    "description": [
+      "Test web application features and document reproducible defect reports.",
+      "Automate a set of browser checks alongside the quality engineering team."
+    ],
+    "qualifications": [
+      "Fundamental knowledge of software testing concepts.",
+      "Comfort reading HTML and JavaScript.",
+      "Curious, methodical, and attentive to edge cases."
+    ],
+    "jobTags": ["Internship", "Remote", "Technology"],
+    "requiredDocuments": ["Resume", "Transcript"]
+  },
+  {
+    "id": "job-h",
+    "title": "Event Logistics Coordinator",
+    "type": "Full-Time",
+    "company": "Summit City Events",
+    "postingDate": "2026-09-29",
+    "applicationDeadline": "2026-11-12",
+    "location": "Edmonton",
+    "saved": false,
+    "program": "Hospitality",
+    "yearOfStudy": "4th",
+    "minimumPay": 23,
+    "requiresWorkPermit": false,
+    "quickApply": false,
+    "description": [
+      "Coordinate venue schedules, supplier deliveries, and on-site setup plans.",
+      "Track event tasks and communicate timely updates to clients and vendors."
+    ],
+    "qualifications": [
+      "Demonstrated ability to manage several deadlines.",
+      "Professional communication and customer-service skills.",
+      "Flexible availability for occasional evening events."
+    ],
+    "jobTags": ["Full-Time", "On-site", "Events"],
+    "requiredDocuments": ["Resume", "Cover Letter"]
   }
 ]

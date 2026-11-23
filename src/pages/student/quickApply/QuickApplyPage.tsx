@@ -1,18 +1,27 @@
 import { Container, Stack, Typography } from '@mui/material'
 import { Navigate, useParams } from 'react-router-dom'
-import { useAppSelector } from '../../../store/hooks'
+import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import { selectJobById } from '../../../store/jobs/selectors'
 import { selectUser } from '../../../store/user/selectors'
 import QuickApplyActions from './QuickApplyActions'
 import QuickApplyJobSummary from './QuickApplyJobSummary'
 import RequiredDocumentsSection from './RequiredDocumentsSection'
+import { upsertApplication } from '../../../store/applications/reducer'
+import { selectApplicationByJobId } from '../../../store/applications/selectors'
+import { useState } from 'react'
+import ApplicationSubmittedDialog from '../jobs/ApplicationSubmittedDialog'
 
 function QuickApplyPage() {
+  const [isSubmittedDialogOpen, setSubmittedDialogOpen] = useState(false)
+  const dispatch = useAppDispatch()
   const { jobId } = useParams()
   const job = useAppSelector((state) =>
     jobId ? selectJobById(state, jobId) : undefined,
   )
   const { documents } = useAppSelector(selectUser)
+  const application = useAppSelector((state) =>
+    jobId ? selectApplicationByJobId(state, jobId) : undefined,
+  )
 
   if (!job || !job.quickApply) {
     return <Navigate to="/student/current-postings" replace />
@@ -31,6 +40,18 @@ function QuickApplyPage() {
     ),
   ).length
   const missingCount = job.requiredDocuments.length - uploadedCount
+  const handleApply = () => {
+    const today = new Date().toISOString().slice(0, 10)
+    dispatch(upsertApplication({
+      jobId: job.id,
+      dateApplied: today,
+      lastUpdated: today,
+      updatedBy: 'Quick Apply',
+      status: 'Submitted',
+      notificationsEnabled: true,
+    }))
+    setSubmittedDialogOpen(true)
+  }
 
   return (
     <Container
@@ -58,8 +79,15 @@ function QuickApplyPage() {
           postingPath={`/student/current-postings/${job.id}`}
           canApply={canApply}
           missingCount={missingCount}
+          onApply={handleApply}
+          hasApplied={Boolean(application)}
         />
       </Stack>
+      <ApplicationSubmittedDialog
+        job={job}
+        open={isSubmittedDialogOpen}
+        onClose={() => setSubmittedDialogOpen(false)}
+      />
     </Container>
   )
 }

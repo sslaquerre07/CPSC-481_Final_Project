@@ -8,6 +8,7 @@ import JobDetailPage from './pages/student/jobs/JobDetailPage'
 import QuickApplyPage from './pages/student/quickApply/QuickApplyPage'
 import SettingsPage from './pages/student/settings/SettingsPage'
 import StudentHomePage from './pages/home/StudentHomePage'
+import ApplicationsPage from './pages/student/applications/ApplicationsPage'
 
 function App() {
   return (
@@ -28,6 +29,10 @@ function App() {
             <Route
               path="current-postings"
               element={<CurrentPostingsPage />}
+            />
+            <Route
+              path="current-applications"
+              element={<ApplicationsPage />}
             />
             <Route path="settings" element={<SettingsPage />} />
             <Route

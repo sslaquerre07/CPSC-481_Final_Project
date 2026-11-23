@@ -8,12 +8,14 @@ interface JobDetailHeaderProps {
   job: Job
   onToggleSaved: () => void
   onExternalApply: () => void
+  hasApplied: boolean
 }
 
 function JobDetailHeader({
   job,
   onToggleSaved,
   onExternalApply,
+  hasApplied,
 }: JobDetailHeaderProps) {
   return (
     <Stack
@@ -50,17 +52,19 @@ function JobDetailHeader({
             component={Link}
             to={`/student/current-postings/${job.id}/quick-apply`}
             variant="contained"
+            disabled={hasApplied}
             sx={{ bgcolor: '#304d72', whiteSpace: 'nowrap' }}
           >
-            Apply
+            {hasApplied ? 'Applied' : 'Apply'}
           </Button>
         ) : (
           <Button
             variant="contained"
             onClick={onExternalApply}
+            disabled={hasApplied}
             sx={{ bgcolor: '#304d72', whiteSpace: 'nowrap' }}
           >
-            Apply on employer site
+            {hasApplied ? 'Applied' : 'Apply on employer site'}
           </Button>
         )}
         <IconButton

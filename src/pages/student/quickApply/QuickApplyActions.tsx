@@ -6,12 +6,16 @@ interface QuickApplyActionsProps {
   postingPath: string
   canApply: boolean
   missingCount: number
+  onApply: () => void
+  hasApplied: boolean
 }
 
 function QuickApplyActions({
   postingPath,
   canApply,
   missingCount,
+  onApply,
+  hasApplied,
 }: QuickApplyActionsProps) {
   return (
     <Stack
@@ -45,10 +49,11 @@ function QuickApplyActions({
         </Button>
         <Button
           variant="contained"
-          disabled={!canApply}
-          sx={{ bgcolor: '#304d72' }}
+          disabled={!canApply || hasApplied}
+          onClick={onApply}
+          sx={{ bgcolor: hasApplied ? '#98a2ae' : '#304d72' }}
         >
-          Apply
+          {hasApplied ? 'Applied' : 'Apply'}
         </Button>
       </Stack>
     </Stack>

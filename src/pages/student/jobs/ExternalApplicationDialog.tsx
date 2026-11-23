@@ -7,18 +7,38 @@ import {
   Typography,
 } from '@mui/material'
 import type { Job } from '../../../store/jobs/types'
+import { useAppDispatch } from '../../../store/hooks'
+import { upsertApplication } from '../../../store/applications/reducer'
 
 interface ExternalApplicationDialogProps {
   job: Job
   open: boolean
   onClose: () => void
+  onApplied: () => void
 }
 
 function ExternalApplicationDialog({
   job,
   open,
   onClose,
+  onApplied,
 }: ExternalApplicationDialogProps) {
+  const dispatch = useAppDispatch()
+
+  const handleApplied = () => {
+    const today = new Date().toISOString().slice(0, 10)
+    dispatch(upsertApplication({
+      jobId: job.id,
+      dateApplied: today,
+      lastUpdated: today,
+      updatedBy: 'Employer',
+      status: 'Submitted',
+      notificationsEnabled: true,
+    }))
+    onClose()
+    onApplied()
+  }
+
   return (
     <Dialog
       open={open}
@@ -53,7 +73,7 @@ function ExternalApplicationDialog({
           Not yet
         </Button>
         <Button
-          onClick={onClose}
+          onClick={handleApplied}
           variant="contained"
           sx={{ bgcolor: '#304d72' }}
         >
