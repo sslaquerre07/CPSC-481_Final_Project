@@ -8,7 +8,10 @@ import {
   ToggleButtonGroup,
 } from '@mui/material'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
-import { setJobPreferences } from '../../../store/user/reducer'
+import {
+  advanceTutorial,
+  setJobPreferences,
+} from '../../../store/user/reducer'
 import { selectUser } from '../../../store/user/selectors'
 import type { JobPreferences } from '../../../store/user/types'
 import type { JobType, YearOfStudy } from '../../../types/job'
@@ -27,11 +30,16 @@ const yearsOfStudy: YearOfStudy[] = [
   'Doctoral',
 ]
 
+interface JobPreferencesSectionProps {
+  highlighted: boolean
+  onPreferencesSaved: () => void
+}
+
 interface YesNoFieldProps {
   label: string
-  value: boolean
+  value: boolean | null
   fullWidth?: boolean
-  onChange: (value: boolean) => void
+  onChange: (value: boolean | null) => void
 }
 
 function YesNoField({
@@ -45,10 +53,17 @@ function YesNoField({
       <TextField
         select
         size="small"
-        value={value ? 'yes' : 'no'}
-        onChange={(event) => onChange(event.target.value === 'yes')}
+        value={value === null ? '' : value ? 'yes' : 'no'}
+        onChange={(event) =>
+          onChange(
+            event.target.value === ''
+              ? null
+              : event.target.value === 'yes',
+          )
+        }
         slotProps={{ htmlInput: { 'aria-label': label } }}
       >
+        <MenuItem value="">No preference</MenuItem>
         <MenuItem value="yes">Yes</MenuItem>
         <MenuItem value="no">No</MenuItem>
       </TextField>
@@ -56,20 +71,31 @@ function YesNoField({
   )
 }
 
-function JobPreferencesSection() {
-  const { job_preferences: savedPreferences } = useAppSelector(selectUser)
+function JobPreferencesSection({
+  highlighted,
+  onPreferencesSaved,
+}: JobPreferencesSectionProps) {
+  const {
+    job_preferences: savedPreferences,
+    tutorial_enabled: isTutorialEnabled,
+    tutorial_step: tutorialStep,
+  } = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [draft, setDraft] = useState<JobPreferences>(() => savedPreferences)
+  const [hasInput, setHasInput] = useState(false)
 
   const updatePreference = <Field extends keyof JobPreferences>(
     field: Field,
     value: JobPreferences[Field],
   ) => {
+    setHasInput(true)
     setDraft((current) => ({ ...current, [field]: value }))
   }
 
   const handleSave = () => {
     dispatch(setJobPreferences(draft))
+    dispatch(advanceTutorial({ from: 2, to: 3 }))
+    onPreferencesSaved()
   }
 
   return (
@@ -78,6 +104,7 @@ function JobPreferencesSection() {
         title="Job preferences"
         description="These defaults are applied to advanced search on the Postings page and can be adjusted per search."
         maxHeight="70vh"
+        highlighted={highlighted && !hasInput}
       >
         <Stack
           sx={{
@@ -188,14 +215,25 @@ function JobPreferencesSection() {
           <YesNoField
             label="Quick Apply only"
             value={draft.quick_apply_only}
-            onChange={(value) => updatePreference('quick_apply_only', value)}
+            onChange={(value) =>
+              updatePreference('quick_apply_only', value ?? false)
+            }
           />
         </Stack>
       </SettingsPanel>
       <Button
         variant="outlined"
         onClick={handleSave}
-        sx={{ alignSelf: 'flex-start' }}
+        sx={{
+          alignSelf: 'flex-start',
+          ...(isTutorialEnabled && tutorialStep === 2 && hasInput
+            ? {
+                outline: '3px solid #e4a927',
+                outlineOffset: 2,
+                boxShadow: '0 0 0 6px rgba(240, 191, 88, 0.3)',
+              }
+            : {}),
+        }}
       >
         Save preferences
       </Button>

@@ -5,6 +5,7 @@ interface SettingsPanelProps {
   title: string
   maxHeight: string
   description?: string
+  highlighted?: boolean
   children: ReactNode
 }
 
@@ -12,6 +13,7 @@ function SettingsPanel({
   title,
   maxHeight,
   description,
+  highlighted = false,
   children,
 }: SettingsPanelProps) {
   return (
@@ -21,9 +23,16 @@ function SettingsPanel({
       sx={{
         maxHeight,
         overflowY: 'auto',
-        borderColor: '#d5dde7',
+        borderColor: highlighted ? '#e4a927' : '#d5dde7',
         borderRadius: 1.5,
         bgcolor: 'common.white',
+        ...(highlighted
+          ? {
+              outline: '3px solid #e4a927',
+              outlineOffset: 2,
+              boxShadow: '0 0 0 6px rgba(240, 191, 88, 0.3)',
+            }
+          : {}),
       }}
     >
       <CardContent sx={{ p: { xs: 1.5, sm: 2 }, '&:last-child': { pb: 2 } }}>

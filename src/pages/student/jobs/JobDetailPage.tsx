@@ -1,7 +1,11 @@
-import { useState } from 'react'
-import { Box, Container } from '@mui/material'
-import { Navigate, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import ArrowBackOutlinedIcon from '@mui/icons-material/ArrowBackOutlined'
+import { Box, Button, Container } from '@mui/material'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import StudentTutorialDialog from '../../../components/StudentTutorialDialog'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
+import { advanceTutorial } from '../../../store/user/reducer'
+import { selectUser } from '../../../store/user/selectors'
 import { toggleSaved } from '../../../store/jobs/reducer'
 import { selectJobById } from '../../../store/jobs/selectors'
 import JobDescriptionSection from './JobDescriptionSection'
@@ -20,9 +24,17 @@ function JobDetailPage() {
     jobId ? selectJobById(state, jobId) : undefined,
   )
   const dispatch = useAppDispatch()
+  const { tutorial_enabled: isTutorialEnabled, tutorial_step: tutorialStep } =
+    useAppSelector(selectUser)
   const application = useAppSelector((state) =>
     jobId ? selectApplicationByJobId(state, jobId) : undefined,
   )
+
+  useEffect(() => {
+    if (job && isTutorialEnabled && tutorialStep === 4) {
+      dispatch(advanceTutorial({ from: 4, to: 5 }))
+    }
+  }, [dispatch, isTutorialEnabled, job, tutorialStep])
 
   if (!job) {
     return <Navigate to="/student/current-postings" replace />
@@ -37,17 +49,33 @@ function JobDetailPage() {
         pb: { xs: 4, sm: 5 },
       }}
     >
+      <Button
+        component={Link}
+        to="/student/current-postings"
+        startIcon={<ArrowBackOutlinedIcon />}
+        variant="outlined"
+        sx={{ mb: 2 }}
+      >
+        Back to postings
+      </Button>
       <JobDetailHeader
         job={job}
         onToggleSaved={() => dispatch(toggleSaved(job.id))}
         onExternalApply={() => setExternalApplicationDialogOpen(true)}
         hasApplied={Boolean(application)}
+        highlightApply={isTutorialEnabled && tutorialStep === 5}
       />
+      {isTutorialEnabled && tutorialStep === 5 && (
+        <StudentTutorialDialog step={5} />
+      )}
       <ExternalApplicationDialog
         job={job}
         open={isExternalApplicationDialogOpen}
         onClose={() => setExternalApplicationDialogOpen(false)}
-        onApplied={() => setSubmittedDialogOpen(true)}
+        onApplied={() => {
+          dispatch(advanceTutorial({ from: 5, to: 6 }))
+          setSubmittedDialogOpen(true)
+        }}
       />
       <ApplicationSubmittedDialog
         job={job}

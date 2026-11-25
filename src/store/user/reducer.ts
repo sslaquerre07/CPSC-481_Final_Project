@@ -5,6 +5,7 @@ import type {
   ContactInfo,
   JobPreferences,
   PersonalInfo,
+  TutorialStep,
   UserState,
 } from './types'
 
@@ -33,15 +34,29 @@ const initialState: UserState = {
   ],
   contact_info: { notifications_enabled: false },
   job_preferences: {
-    work_types: ['Internship', 'Full-Time'],
-    willing_to_relocate: true,
-    require_work_permit: true,
+    work_types: [],
+    willing_to_relocate: null,
+    require_work_permit: null,
     year_of_study: null,
     program: '',
     preferred_location: '',
     minimum_pay: null,
     quick_apply_only: false,
   },
+  tutorial_enabled: true,
+  tutorial_step: 1,
+  tutorial_completed: false,
+}
+
+function isTutorialStep(value: unknown): value is TutorialStep {
+  return (
+    value === 1 ||
+    value === 2 ||
+    value === 3 ||
+    value === 4 ||
+    value === 5 ||
+    value === 6
+  )
 }
 
 const userSlice = createSlice({
@@ -59,6 +74,24 @@ const userSlice = createSlice({
     },
     setJobPreferences: (state, action: PayloadAction<JobPreferences>) => {
       state.job_preferences = action.payload
+    },
+    setTutorialEnabled: (state, action: PayloadAction<boolean>) => {
+      state.tutorial_enabled = action.payload
+    },
+    completeTutorial: (state) => {
+      state.tutorial_enabled = false
+      state.tutorial_completed = true
+    },
+    advanceTutorial: (
+      state,
+      action: PayloadAction<{ from: TutorialStep; to: TutorialStep }>,
+    ) => {
+      if (
+        state.tutorial_enabled &&
+        state.tutorial_step === action.payload.from
+      ) {
+        state.tutorial_step = action.payload.to
+      }
     },
     saveRequiredDocument: (
       state,
@@ -117,6 +150,9 @@ function userReducer(
   const needsMigration =
     !state.contact_info ||
     !state.job_preferences ||
+    typeof state.tutorial_enabled !== 'boolean' ||
+    !isTutorialStep(state.tutorial_step) ||
+    typeof state.tutorial_completed !== 'boolean' ||
     state.documents.some((document) => typeof document.isCustom !== 'boolean')
 
   if (!needsMigration) {
@@ -139,6 +175,17 @@ function userReducer(
       ...initialState.job_preferences,
       ...state.job_preferences,
     },
+    tutorial_enabled:
+      typeof state.tutorial_enabled === 'boolean'
+        ? state.tutorial_enabled
+        : initialState.tutorial_enabled,
+    tutorial_step: isTutorialStep(state.tutorial_step)
+      ? state.tutorial_step
+      : initialState.tutorial_step,
+    tutorial_completed:
+      typeof state.tutorial_completed === 'boolean'
+        ? state.tutorial_completed
+        : state.tutorial_enabled === false && state.tutorial_step === 6,
   }
 
   return userSlice.reducer(migratedState, action)
@@ -146,8 +193,11 @@ function userReducer(
 
 export const {
   addDocument,
+  advanceTutorial,
+  completeTutorial,
   removeCustomDocument,
   saveRequiredDocument,
+  setTutorialEnabled,
   setContactInfo,
   setJobPreferences,
   updateDocument,

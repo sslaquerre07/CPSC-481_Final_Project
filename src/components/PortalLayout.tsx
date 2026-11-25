@@ -1,6 +1,7 @@
 import { Box } from '@mui/material'
 import { Outlet, useLocation } from 'react-router-dom'
 import PortalHeader from './PortalHeader'
+import StudentTutorialToggle from './StudentTutorialToggle'
 
 type PortalView = 'student' | 'staff'
 
@@ -16,6 +17,7 @@ function PortalLayout({ view }: PortalLayoutProps) {
     <Box sx={{ minHeight: '100vh', bgcolor: '#f4f6f9' }}>
       <PortalHeader view={view} section={section} />
       <Outlet />
+      {view === 'student' && <StudentTutorialToggle />}
     </Box>
   )
 }

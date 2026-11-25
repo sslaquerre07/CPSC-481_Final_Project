@@ -7,6 +7,7 @@ import QuickApplyActions from './QuickApplyActions'
 import QuickApplyJobSummary from './QuickApplyJobSummary'
 import RequiredDocumentsSection from './RequiredDocumentsSection'
 import { upsertApplication } from '../../../store/applications/reducer'
+import { advanceTutorial } from '../../../store/user/reducer'
 import { selectApplicationByJobId } from '../../../store/applications/selectors'
 import { useState } from 'react'
 import ApplicationSubmittedDialog from '../jobs/ApplicationSubmittedDialog'
@@ -50,6 +51,7 @@ function QuickApplyPage() {
       status: 'Submitted',
       notificationsEnabled: true,
     }))
+    dispatch(advanceTutorial({ from: 5, to: 6 }))
     setSubmittedDialogOpen(true)
   }
 

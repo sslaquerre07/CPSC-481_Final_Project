@@ -18,6 +18,7 @@ export interface SortableTableProps<Row> {
   getRowKey: (row: Row) => Key
   firstColumn: SortableTableColumn<Row> & { linkTo: (row: Row) => string }
   columns?: readonly SortableTableColumn<Row>[]
+  height?: number | string
   maxHeight?: number | string
   actionColumn: {
     label?: string
@@ -51,6 +52,7 @@ function SortableTable<Row>({
   getRowKey,
   firstColumn,
   columns = [],
+  height = 'auto',
   maxHeight = 'min(55vh, 640px)',
   actionColumn,
   emptyMessage = 'No results found.',
@@ -99,6 +101,7 @@ function SortableTable<Row>({
         borderRadius: 2,
         overflowX: 'auto',
         overflowY: 'auto',
+        height,
         maxHeight,
       }}
     >

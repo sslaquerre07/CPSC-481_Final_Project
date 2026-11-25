@@ -68,14 +68,21 @@ function ExternalApplicationDialog({
           Current Applications.
         </Typography>
       </DialogContent>
-      <DialogActions sx={{ px: 3, pb: 2.5 }}>
-        <Button onClick={onClose} variant="outlined">
+      <DialogActions
+        sx={{
+          px: 3,
+          pb: 2.5,
+          gap: 2,
+          justifyContent: 'space-between',
+        }}
+      >
+        <Button onClick={onClose} variant="outlined" sx={{ flexShrink: 0 }}>
           Not yet
         </Button>
         <Button
           onClick={handleApplied}
           variant="contained"
-          sx={{ bgcolor: '#304d72' }}
+          sx={{ bgcolor: '#304d72', flexShrink: 0 }}
         >
           Yes, I applied
         </Button>

@@ -12,6 +12,7 @@ import {
 } from '@mui/material'
 import { Search } from '@mui/icons-material'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
+import { completeTutorial } from '../../../store/user/reducer'
 import { selectApplications } from '../../../store/applications/selectors'
 import {
   toggleApplicationNotifications,
@@ -25,6 +26,8 @@ import {
 import { selectJobs } from '../../../store/jobs/selectors'
 import SortableTable from '../../../components/SortableTable'
 import type { SortableTableColumn } from '../../../components/SortableTable'
+import StudentTutorialDialog from '../../../components/StudentTutorialDialog'
+import { selectUser } from '../../../store/user/selectors'
 
 type ApplicationRow = {
   application: Application
@@ -68,6 +71,8 @@ function statusChip(status: ApplicationStatusType) {
 function ApplicationsPage() {
   const applications = useAppSelector(selectApplications)
   const jobs = useAppSelector(selectJobs)
+  const { tutorial_enabled: isTutorialEnabled, tutorial_step: tutorialStep } =
+    useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] =
@@ -128,7 +133,7 @@ function ApplicationsPage() {
       label: 'Status',
       getSortValue: (row) => row.application.status,
       renderCell: (row) =>
-        row.quickApply ? (
+        !row.quickApply ? (
           <TextField
             select
             size="small"
@@ -144,11 +149,12 @@ function ApplicationsPage() {
             aria-label={`Status for ${row.title}`}
             sx={{ minWidth: 128, bgcolor: 'common.white' }}
           >
-            {Object.values(ApplicationStatus).map((status) => (
-              <MenuItem key={status} value={status}>
-                {status}
-              </MenuItem>
-            ))}
+            {Object.values(ApplicationStatus)
+              .map((status) => (
+                <MenuItem key={status} value={status}>
+                  {status}
+                </MenuItem>
+              ))}
           </TextField>
         ) : (
           statusChip(row.application.status)
@@ -165,6 +171,13 @@ function ApplicationsPage() {
         pb: { xs: 5, sm: 7 },
       }}
     >
+      {isTutorialEnabled && tutorialStep === 6 && (
+        <StudentTutorialDialog
+          step={6}
+          onAction={() => dispatch(completeTutorial())}
+          actionLabel="Finish tutorial"
+        />
+      )}
       <Typography
         component="h1"
         variant="h5"
@@ -200,7 +213,12 @@ function ApplicationsPage() {
           }}
           sx={{ width: { xs: '100%', sm: 440 }, bgcolor: 'common.white' }}
         />
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack
+          direction="row"
+          spacing={0.75}
+          useFlexGap
+          sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+        >
           <Typography variant="body2" sx={{ fontWeight: 600 }}>
             Status:
           </Typography>

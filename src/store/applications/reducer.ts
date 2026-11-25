@@ -7,25 +7,8 @@ import type {
 } from './types'
 
 const initialState: ApplicationsState = {
-  schemaVersion: 2,
-  applications: [
-    {
-      jobId: 'job-b',
-      dateApplied: '2026-10-01',
-      lastUpdated: '2026-10-27',
-      updatedBy: 'Employer',
-      status: 'In Review',
-      notificationsEnabled: true,
-    },
-    {
-      jobId: 'job-a',
-      dateApplied: '2026-09-18',
-      lastUpdated: '2026-09-18',
-      updatedBy: 'Quick Apply',
-      status: 'Submitted',
-      notificationsEnabled: true,
-    },
-  ],
+  schemaVersion: 4,
+  applications: [],
 }
 
 const applicationsSlice = createSlice({

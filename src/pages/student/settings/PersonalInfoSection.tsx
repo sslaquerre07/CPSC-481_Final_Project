@@ -108,6 +108,15 @@ function PersonalInfoSection() {
     null,
   )
 
+  const handleEdit = (field: keyof PersonalInfo) => {
+    if (editingField === field) {
+      setEditingField(null)
+      return
+    }
+
+    setEditingField(field)
+  }
+
   return (
     <SettingsPanel title="Personal information" maxHeight="55vh">
       <Stack spacing={1.25} sx={{ mt: 1.5 }}>
@@ -118,9 +127,7 @@ function PersonalInfoSection() {
             label={label}
             value={personalInfo[field]}
             isEditing={editingField === field}
-            onEdit={() =>
-              setEditingField((current) => (current === field ? null : field))
-            }
+            onEdit={() => handleEdit(field)}
             onChange={(value) =>
               dispatch(updatePersonalInfo({ field, value }))
             }

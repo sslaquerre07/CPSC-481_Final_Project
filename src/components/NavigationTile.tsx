@@ -7,9 +7,16 @@ interface NavigationTileProps {
   icon: ReactNode
   title: string
   description?: string
+  highlighted?: boolean
 }
 
-function NavigationTile({ to, icon, title, description }: NavigationTileProps) {
+function NavigationTile({
+  to,
+  icon,
+  title,
+  description,
+  highlighted = false,
+}: NavigationTileProps) {
   return (
     <Card
       sx={{
@@ -19,7 +26,9 @@ function NavigationTile({ to, icon, title, description }: NavigationTileProps) {
         boxSizing: 'border-box',
         border: '1px solid #d5dde7',
         borderRadius: 2.5,
-        boxShadow: '0 2px 8px rgba(37, 58, 84, 0.06)',
+        boxShadow: highlighted
+          ? '0 0 0 4px #f0bf58, 0 8px 20px rgba(37, 58, 84, 0.16)'
+          : '0 2px 8px rgba(37, 58, 84, 0.06)',
         bgcolor: 'white',
         transition: 'box-shadow 160ms ease, transform 160ms ease',
         '&:hover': {

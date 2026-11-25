@@ -47,12 +47,15 @@ function PortalHeader({ view, section }: PortalHeaderProps) {
       }}
     >
       <Box
-        component="div"
+        component={Link}
+        to={`/${view}`}
+        aria-label={`${title} home`}
         sx={{
           color: '#304d72',
           fontSize: { xs: '1rem', sm: '1.2rem' },
           fontWeight: 700,
           whiteSpace: 'nowrap',
+          textDecoration: 'none',
         }}
       >
         {title}

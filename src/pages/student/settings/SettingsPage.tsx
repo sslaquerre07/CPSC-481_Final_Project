@@ -1,5 +1,10 @@
 import { useState } from 'react'
 import { Container, Stack, Tab, Tabs } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
+import StudentTutorialDialog from '../../../components/StudentTutorialDialog'
+import { useAppDispatch, useAppSelector } from '../../../store/hooks'
+import { selectUser } from '../../../store/user/selectors'
+import { advanceTutorial } from '../../../store/user/reducer'
 import DocumentsSection from './DocumentsSection'
 import PersonalInfoSection from './PersonalInfoSection'
 import PreferencesSection from './PreferencesSection'
@@ -8,6 +13,22 @@ type SettingsTab = 'materials' | 'preferences'
 
 function SettingsPage() {
   const [selectedTab, setSelectedTab] = useState<SettingsTab>('materials')
+  const [preferencesSavedCount, setPreferencesSavedCount] = useState(0)
+  const [stepOneModalDismissed, setStepOneModalDismissed] = useState(false)
+  const [stepTwoModalDismissed, setStepTwoModalDismissed] = useState(false)
+  const { tutorial_enabled: isTutorialEnabled, tutorial_step: tutorialStep } =
+    useAppSelector(selectUser)
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const shouldShowTutorial =
+    isTutorialEnabled &&
+    ((tutorialStep === 1 &&
+      selectedTab === 'materials' &&
+      !stepOneModalDismissed) ||
+      (tutorialStep === 2 &&
+        selectedTab === 'preferences' &&
+        !stepTwoModalDismissed) ||
+      (tutorialStep === 3 && preferencesSavedCount > 0))
 
   return (
     <Container
@@ -66,16 +87,73 @@ function SettingsPage() {
               color: '#304d72',
               borderColor: '#304d72',
             },
+            ...(isTutorialEnabled &&
+            tutorialStep === 2 &&
+            selectedTab !== 'preferences'
+              ? {
+                  outline: '3px solid #e4a927',
+                  outlineOffset: 2,
+                  boxShadow: '0 0 0 6px rgba(240, 191, 88, 0.3)',
+                  bgcolor: '#fff2c7',
+                }
+              : {}),
           }}
         />
       </Tabs>
+      {shouldShowTutorial && (
+        <StudentTutorialDialog
+          key={
+            tutorialStep === 3
+              ? `step-3-save-${preferencesSavedCount}`
+              : `${tutorialStep}-${selectedTab}`
+          }
+          step={tutorialStep}
+          onDismiss={
+            tutorialStep === 1
+              ? () => setStepOneModalDismissed(true)
+              : tutorialStep === 2
+                ? () => setStepTwoModalDismissed(true)
+                : tutorialStep === 3
+                  ? () => dispatch(advanceTutorial({ from: 3, to: 4 }))
+                  : undefined
+          }
+          onAction={
+            tutorialStep === 3
+              ? () => navigate('/student/current-postings')
+              : undefined
+          }
+          actionLabel={tutorialStep === 3 ? 'Go to postings' : undefined}
+        />
+      )}
       {selectedTab === 'materials' && (
         <Stack spacing={1.5}>
           <PersonalInfoSection />
-          <DocumentsSection />
+          <DocumentsSection
+            highlighted={
+              isTutorialEnabled &&
+              tutorialStep === 1 &&
+              stepOneModalDismissed
+            }
+          />
         </Stack>
       )}
-      {selectedTab === 'preferences' && <PreferencesSection />}
+      {selectedTab === 'preferences' && (
+        <PreferencesSection
+          highlightJobPreferences={
+            isTutorialEnabled &&
+            tutorialStep === 2 &&
+            stepTwoModalDismissed
+          }
+          onPreferencesSaved={() => {
+            if (
+              isTutorialEnabled &&
+              (tutorialStep === 2 || tutorialStep === 3)
+            ) {
+              setPreferencesSavedCount((count) => count + 1)
+            }
+          }}
+        />
+      )}
     </Container>
   )
 }

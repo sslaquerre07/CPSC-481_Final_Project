@@ -106,12 +106,28 @@ function ApplicationSubmittedDialog({
           Submitted.
         </Typography>
       </DialogContent>
-      <DialogActions sx={{ px: 3, pb: 2.5 }}>
+      <DialogActions
+        sx={{
+          px: 2,
+          pb: 2.5,
+          gap: 1,
+          justifyContent: 'space-between',
+        }}
+      >
         <Button
           component={Link}
           to={`/student/current-postings/${job.id}`}
           onClick={onClose}
           variant="outlined"
+          sx={{
+            minWidth: 0,
+            px: 1,
+            flexShrink: 0,
+            fontSize: '0.7rem',
+            letterSpacing: 0,
+            textTransform: 'none',
+            whiteSpace: 'nowrap',
+          }}
         >
           Back to posting
         </Button>
@@ -120,7 +136,16 @@ function ApplicationSubmittedDialog({
           to="/student/current-applications"
           onClick={onClose}
           variant="contained"
-          sx={{ bgcolor: '#304d72' }}
+          sx={{
+            bgcolor: '#304d72',
+            minWidth: 0,
+            px: 1,
+            flexShrink: 0,
+            fontSize: '0.7rem',
+            letterSpacing: 0,
+            textTransform: 'none',
+            whiteSpace: 'nowrap',
+          }}
         >
           View in Current Applications
         </Button>

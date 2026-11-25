@@ -36,8 +36,8 @@ export type ContactInfo =
 
 export interface JobPreferences {
   work_types: JobType[]
-  willing_to_relocate: boolean
-  require_work_permit: boolean
+  willing_to_relocate: boolean | null
+  require_work_permit: boolean | null
   year_of_study: YearOfStudy | null
   program: string
   preferred_location: string
@@ -45,9 +45,14 @@ export interface JobPreferences {
   quick_apply_only: boolean
 }
 
+export type TutorialStep = 1 | 2 | 3 | 4 | 5 | 6
+
 export interface UserState {
   personal_info: PersonalInfo
   documents: UserDocument[]
   contact_info: ContactInfo
   job_preferences: JobPreferences
+  tutorial_enabled: boolean
+  tutorial_step: TutorialStep
+  tutorial_completed: boolean
 }

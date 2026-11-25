@@ -15,6 +15,7 @@ import {
 } from '@mui/material'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import {
+  advanceTutorial,
   addDocument,
   removeCustomDocument,
   updateDocument,
@@ -178,10 +179,15 @@ function DocumentRow({
   )
 }
 
-function DocumentsSection() {
+interface DocumentsSectionProps {
+  highlighted: boolean
+}
+
+function DocumentsSection({ highlighted }: DocumentsSectionProps) {
   const { documents } = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [editingDocument, setEditingDocument] = useState<number | null>(null)
+  const [hasEditedDocument, setHasEditedDocument] = useState(false)
 
   const handleAddDocument = () => {
     dispatch(addDocument())
@@ -193,11 +199,20 @@ function DocumentsSection() {
     setEditingDocument((current) => (current === index ? null : current))
   }
 
+  const handleSaveDocument = () => {
+    setEditingDocument(null)
+    if (hasEditedDocument) {
+      dispatch(advanceTutorial({ from: 1, to: 2 }))
+      setHasEditedDocument(false)
+    }
+  }
+
   return (
     <SettingsPanel
       title="Documents"
       description="These documents are used for Quick Apply applications."
       maxHeight="70vh"
+      highlighted={highlighted}
     >
       <Stack divider={<Box sx={{ borderBottom: '1px solid #e6eaf0' }} />}>
         {documents.map((document, index) => (
@@ -211,11 +226,12 @@ function DocumentsSection() {
               editingDocument !== null && editingDocument !== index
             }
             onEdit={() => setEditingDocument(index)}
-            onSave={() => setEditingDocument(null)}
+            onSave={handleSaveDocument}
             onRemove={() => handleRemoveDocument(index)}
-            onChange={(field, value) =>
+            onChange={(field, value) => {
+              setHasEditedDocument(true)
               dispatch(updateDocument({ index, field, value }))
-            }
+            }}
           />
         ))}
       </Stack>

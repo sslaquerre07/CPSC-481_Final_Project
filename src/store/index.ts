@@ -32,7 +32,7 @@ const isValidPersistedJobs = (
 const isValidPersistedApplications = (
   state: Partial<ApplicationsState> | undefined,
 ): state is ApplicationsState =>
-  state?.schemaVersion === 2 &&
+  state?.schemaVersion === 4 &&
   Array.isArray(state.applications)
 
 export const store = configureStore({

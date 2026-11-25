@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Bookmark, BookmarkBorder } from '@mui/icons-material'
 import {
   Chip,
+  Box,
   Container,
   IconButton,
   InputAdornment,
@@ -24,6 +25,8 @@ import {
 } from './advancedSearchTypes'
 import { filterJobs, formatDate, getActiveFilterLabels } from './utils'
 import { selectApplications } from '../../../store/applications/selectors'
+import StudentTutorialDialog from '../../../components/StudentTutorialDialog'
+import { advanceTutorial } from '../../../store/user/reducer'
 
 const jobColumns: SortableTableColumn<Job>[] = [
   {
@@ -73,7 +76,11 @@ const jobColumns: SortableTableColumn<Job>[] = [
 function CurrentPostingsPage() {
   const jobs = useAppSelector(selectJobs)
   const applications = useAppSelector(selectApplications)
-  const { job_preferences: preferences } = useAppSelector(selectUser)
+  const {
+    job_preferences: preferences,
+    tutorial_enabled: isTutorialEnabled,
+    tutorial_step: tutorialStep,
+  } = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
   const [isAdvancedSearchOpen, setAdvancedSearchOpen] = useState(false)
@@ -84,6 +91,12 @@ function CurrentPostingsPage() {
     createAdvancedFilters(preferences),
   )
   const activeFilterLabels = getActiveFilterLabels(appliedFilters)
+
+  useEffect(() => {
+    if (isTutorialEnabled && tutorialStep === 3) {
+      dispatch(advanceTutorial({ from: 3, to: 4 }))
+    }
+  }, [dispatch, isTutorialEnabled, tutorialStep])
 
   const filteredJobs = useMemo(
     () =>
@@ -118,11 +131,19 @@ function CurrentPostingsPage() {
     <Container
       maxWidth={false}
       sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        boxSizing: 'border-box',
+        height: 'calc(100dvh - 4rem)',
+        minHeight: 0,
         px: { xs: 3, sm: 5, md: 7 },
         pt: { xs: 3, sm: 4 },
         pb: { xs: 5, sm: 7 },
       }}
     >
+      {isTutorialEnabled && tutorialStep === 4 && (
+        <StudentTutorialDialog step={4} />
+      )}
       <Typography
         component="h1"
         variant="h5"
@@ -228,31 +249,49 @@ function CurrentPostingsPage() {
           </Typography>
         </Stack>
       )}
-      <SortableTable
-        rows={filteredJobs}
-        getRowKey={(job) => job.id}
-        firstColumn={{
-          id: 'title',
-          label: 'Job Title',
-          getSortValue: (job) => job.title,
-          renderCell: (job) => job.title,
-          linkTo: (job) => `/student/current-postings/${job.id}`,
-        }}
-        columns={jobColumns}
-        actionColumn={{
-          label: '',
-          renderCell: (job) => (
-            <IconButton
-              aria-label={job.saved ? `Unsave ${job.title}` : `Save ${job.title}`}
-              onClick={() => dispatch(toggleSaved(job.id))}
-              size="small"
-              sx={{ color: job.saved ? '#304d72' : '#718096' }}
-            >
-              {job.saved ? <Bookmark /> : <BookmarkBorder />}
-            </IconButton>
-          ),
-        }}
-      />
+      <Box
+        sx={
+          isTutorialEnabled && tutorialStep === 4
+            ? {
+                outline: '3px solid #e4a927',
+                outlineOffset: 2,
+                boxShadow: '0 0 0 6px rgba(240, 191, 88, 0.3)',
+                borderRadius: 1,
+                flex: '1 1 0',
+                minHeight: 0,
+                display: 'flex',
+              }
+            : { flex: '1 1 0', minHeight: 0, display: 'flex' }
+        }
+      >
+        <SortableTable
+          rows={filteredJobs}
+          getRowKey={(job) => job.id}
+          firstColumn={{
+            id: 'title',
+            label: 'Job Title',
+            getSortValue: (job) => job.title,
+            renderCell: (job) => job.title,
+            linkTo: (job) => `/student/current-postings/${job.id}`,
+          }}
+          columns={jobColumns}
+          height="100%"
+          maxHeight="100%"
+          actionColumn={{
+            label: '',
+            renderCell: (job) => (
+              <IconButton
+                aria-label={job.saved ? `Unsave ${job.title}` : `Save ${job.title}`}
+                onClick={() => dispatch(toggleSaved(job.id))}
+                size="small"
+                sx={{ color: job.saved ? '#304d72' : '#718096' }}
+              >
+                {job.saved ? <Bookmark /> : <BookmarkBorder />}
+              </IconButton>
+            ),
+          }}
+        />
+      </Box>
       <AdvancedSearchDialog
         open={isAdvancedSearchOpen}
         filters={draftFilters}
