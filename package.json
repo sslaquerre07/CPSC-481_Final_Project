@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://sslaquerre07.github.io/CPSC-481_Final_Project",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
