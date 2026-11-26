@@ -34,13 +34,6 @@ function QuickApplyPage() {
         document.file_title === title && document.file_name.trim() !== '',
     ),
   )
-  const uploadedCount = job.requiredDocuments.filter((title) =>
-    documents.some(
-      (document) =>
-        document.file_title === title && document.file_name.trim() !== '',
-    ),
-  ).length
-  const missingCount = job.requiredDocuments.length - uploadedCount
   const handleApply = () => {
     const today = new Date().toISOString().slice(0, 10)
     dispatch(upsertApplication({
@@ -80,7 +73,6 @@ function QuickApplyPage() {
         <QuickApplyActions
           postingPath={`/student/current-postings/${job.id}`}
           canApply={canApply}
-          missingCount={missingCount}
           onApply={handleApply}
           hasApplied={Boolean(application)}
         />

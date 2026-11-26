@@ -35,6 +35,8 @@ function RequiredDocumentsSection({ job }: RequiredDocumentsSectionProps) {
   const uploadedCount = job.requiredDocuments.filter((title) =>
     getDocumentFileName(title).trim(),
   ).length
+  const allDocumentsUploaded = uploadedCount === job.requiredDocuments.length
+  const missingCount = job.requiredDocuments.length - uploadedCount
   const selectedFileName = selectedDocument
     ? getDocumentFileName(selectedDocument)
     : ''
@@ -56,8 +58,9 @@ function RequiredDocumentsSection({ job }: RequiredDocumentsSectionProps) {
         <Box
           sx={{
             display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
             justifyContent: 'space-between',
-            alignItems: 'flex-start',
+            alignItems: { xs: 'stretch', sm: 'flex-start' },
             gap: 2,
             p: { xs: 1.5, sm: 2 },
           }}
@@ -72,10 +75,12 @@ function RequiredDocumentsSection({ job }: RequiredDocumentsSectionProps) {
           </Box>
           <Typography
             variant="caption"
-            color="text.secondary"
-            sx={{ whiteSpace: 'nowrap', fontWeight: 600 }}
+            color={allDocumentsUploaded ? '#478365' : 'text.secondary'}
+            sx={{ textAlign: 'right', fontWeight: 600 }}
           >
-            {uploadedCount} of {job.requiredDocuments.length} uploaded
+            {allDocumentsUploaded
+              ? 'All required documents are uploaded.'
+              : `Upload the ${missingCount} missing document${missingCount === 1 ? '' : 's'} to apply.`}
           </Typography>
         </Box>
         <Divider sx={{ borderColor: '#d5dde7' }} />

@@ -13,7 +13,7 @@ function StudentHomePage() {
 
   return (
     <>
-      <DashboardLayout title="Welcome Sam:">
+      <DashboardLayout title="Welcome:">
         <NavigationTile
           to="/student/current-postings"
           icon={<DescriptionOutlinedIcon sx={{ fontSize: 58 }} />}

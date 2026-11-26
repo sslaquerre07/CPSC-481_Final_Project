@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react'
 import ArrowBackOutlinedIcon from '@mui/icons-material/ArrowBackOutlined'
-import { Box, Button, Container } from '@mui/material'
+import {
+  Box,
+  Button,
+  Container,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Stack,
+  Typography,
+} from '@mui/material'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import StudentTutorialDialog from '../../../components/StudentTutorialDialog'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
@@ -19,6 +29,7 @@ function JobDetailPage() {
   const [isExternalApplicationDialogOpen, setExternalApplicationDialogOpen] =
     useState(false)
   const [isSubmittedDialogOpen, setSubmittedDialogOpen] = useState(false)
+  const [isReportIssueDialogOpen, setReportIssueDialogOpen] = useState(false)
   const { jobId } = useParams()
   const job = useAppSelector((state) =>
     jobId ? selectJobById(state, jobId) : undefined,
@@ -96,6 +107,56 @@ function JobDetailPage() {
         <JobDescriptionSection job={job} />
         <PostingDetailsSection job={job} />
       </Box>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{
+          alignItems: { xs: 'stretch', sm: 'center' },
+          justifyContent: 'space-between',
+          mt: 2,
+          pt: 2,
+          borderTop: '1px solid #e1e5eb',
+        }}
+      >
+        <Typography variant="body2" color="text.secondary">
+          Something inaccurate about this posting?
+        </Typography>
+        <Button
+          variant="outlined"
+          onClick={() => setReportIssueDialogOpen(true)}
+        >
+          Report issue with posting
+        </Button>
+      </Stack>
+      <Dialog
+        open={isReportIssueDialogOpen}
+        onClose={() => setReportIssueDialogOpen(false)}
+        aria-labelledby="report-issue-dialog-title"
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle
+          id="report-issue-dialog-title"
+          sx={{ color: '#202a35', fontWeight: 700 }}
+        >
+          Report an issue with this posting
+        </DialogTitle>
+        <DialogContent>
+          <Typography variant="body2" color="text.secondary">
+            Reporting issues for individual postings was not implemented due to
+            our project scope reduction after a team member left the group.
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2.5 }}>
+          <Button
+            onClick={() => setReportIssueDialogOpen(false)}
+            variant="contained"
+            sx={{ bgcolor: '#304d72' }}
+          >
+            Got it
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Container>
   )
 }

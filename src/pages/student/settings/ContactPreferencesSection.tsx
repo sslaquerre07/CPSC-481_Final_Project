@@ -266,13 +266,15 @@ function ContactPreferencesSection() {
                     contactIsInvalid
                       ? selectedMethod === 'email'
                         ? 'Enter a valid email address.'
-                        : 'Enter a valid phone number.'
-                      : undefined
+                        : 'Enter 7-15 digits, with an optional + country code.'
+                      : selectedMethod === 'phone' && isEditing
+                        ? 'Use 7-15 digits; an optional + country code is allowed (e.g. +1 403 555 0123).'
+                        : undefined
                   }
                   placeholder={
                     selectedMethod === 'email'
                       ? 'Enter email address'
-                      : 'Enter phone number'
+                      : '+1 403 555 0123'
                   }
                   slotProps={{
                     htmlInput: {
@@ -282,6 +284,8 @@ function ContactPreferencesSection() {
                           : 'Phone number',
                       readOnly: !isEditing,
                       required: isEditing,
+                      inputMode:
+                        selectedMethod === 'phone' ? 'tel' : undefined,
                       pattern:
                         isEditing && selectedMethod === 'phone'
                           ? phonePattern

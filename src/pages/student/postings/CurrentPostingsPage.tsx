@@ -8,6 +8,7 @@ import {
   InputAdornment,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from '@mui/material'
 import { Search, Tune } from '@mui/icons-material'
@@ -83,7 +84,9 @@ function CurrentPostingsPage() {
   } = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
-  const [isAdvancedSearchOpen, setAdvancedSearchOpen] = useState(false)
+  const [isAdvancedSearchOpen, setAdvancedSearchOpen] = useState(
+    () => !isTutorialEnabled || (tutorialStep !== 3 && tutorialStep !== 4),
+  )
   const [appliedFilters, setAppliedFilters] = useState(() =>
     createAdvancedFilters(preferences),
   )
@@ -118,6 +121,10 @@ function CurrentPostingsPage() {
     setAdvancedSearchOpen(true)
   }
 
+  const handleTutorialDismiss = () => {
+    openAdvancedSearch()
+  }
+
   const applyFilters = () => {
     setAppliedFilters(draftFilters)
     setAdvancedSearchOpen(false)
@@ -142,7 +149,7 @@ function CurrentPostingsPage() {
       }}
     >
       {isTutorialEnabled && tutorialStep === 4 && (
-        <StudentTutorialDialog step={4} />
+        <StudentTutorialDialog step={4} onDismiss={handleTutorialDismiss} />
       )}
       <Typography
         component="h1"
@@ -185,18 +192,20 @@ function CurrentPostingsPage() {
             bgcolor: 'common.white',
           }}
         />
-        <IconButton
-          aria-label="Open advanced search"
-          onClick={openAdvancedSearch}
-          sx={{
-            border: '1px solid #d5dde7',
-            borderRadius: 1,
-            bgcolor: 'common.white',
-            color: '#355375',
-          }}
-        >
-          <Tune />
-        </IconButton>
+        <Tooltip title="Advanced search">
+          <IconButton
+            aria-label="Open advanced search"
+            onClick={openAdvancedSearch}
+            sx={{
+              border: '1px solid #d5dde7',
+              borderRadius: 1,
+              bgcolor: 'common.white',
+              color: '#355375',
+            }}
+          >
+            <Tune />
+          </IconButton>
+        </Tooltip>
       </Stack>
       {activeFilterLabels.length > 0 && (
         <Stack

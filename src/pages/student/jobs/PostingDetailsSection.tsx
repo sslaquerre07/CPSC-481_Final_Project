@@ -23,6 +23,14 @@ interface PostingDetailsSectionProps {
   job: Job
 }
 
+function formatRequiredDocuments(documents: string[]) {
+  if (documents.length < 2) {
+    return documents[0] ?? ''
+  }
+
+  return `${documents.slice(0, -1).join(', ')} and ${documents.at(-1)}`
+}
+
 function PostingDetailsSection({ job }: PostingDetailsSectionProps) {
   return (
     <Card
@@ -57,7 +65,7 @@ function PostingDetailsSection({ job }: PostingDetailsSectionProps) {
           />
           <DetailItem
             label="Required documents"
-            value={job.requiredDocuments.join(' and ')}
+            value={formatRequiredDocuments(job.requiredDocuments)}
           />
         </Stack>
       </CardContent>
