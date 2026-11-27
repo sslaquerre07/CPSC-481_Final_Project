@@ -84,9 +84,7 @@ function CurrentPostingsPage() {
   } = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
-  const [isAdvancedSearchOpen, setAdvancedSearchOpen] = useState(
-    () => !isTutorialEnabled || (tutorialStep !== 3 && tutorialStep !== 4),
-  )
+  const [isAdvancedSearchOpen, setAdvancedSearchOpen] = useState(false)
   const [appliedFilters, setAppliedFilters] = useState(() =>
     createAdvancedFilters(preferences),
   )

@@ -1,5 +1,9 @@
 import type { EntityState } from '@reduxjs/toolkit'
-import type { JobType, YearOfStudy } from '../../types/job'
+import type {
+  JobType,
+  VisaRequirement,
+  YearOfStudy,
+} from '../../types/job'
 import type { RequiredDocument } from '../user/types'
 
 export type { JobType } from '../../types/job'
@@ -11,12 +15,13 @@ export interface Job {
   company: string
   postingDate: string
   applicationDeadline: string
+  startDate: string
   location: string
   saved: boolean
-  program: string
-  yearOfStudy: YearOfStudy
+  programs: string[]
+  yearsOfStudy: YearOfStudy[]
   minimumPay: number
-  requiresWorkPermit: boolean
+  visaRequirement: VisaRequirement
   quickApply: boolean
   description: string[]
   qualifications: string[]

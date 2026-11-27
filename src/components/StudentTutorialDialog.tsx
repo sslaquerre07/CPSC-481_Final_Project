@@ -48,7 +48,7 @@ const tutorialContent: Record<
   6: {
     title: 'Keep track of your applications',
     description:
-      'Current Applications shows each application and its latest status. Quick Apply statuses can be updated here, and you can use the alerts control to manage application notifications.',
+      "Current Applications shows each application and its latest status. Statuses for applications made on an employer's site can be updated here, and you can use the alerts control to manage application notifications.",
   },
 }
 

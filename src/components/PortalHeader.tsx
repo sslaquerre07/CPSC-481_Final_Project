@@ -20,8 +20,9 @@ const navigationByView = {
   staff: {
     title: 'Career Centre: Admin View',
     links: [
-      { label: 'Drafts', section: 'drafts' },
-      { label: 'Published', section: 'published-postings' },
+      { label: 'Pending', section: 'pending' },
+      { label: 'Published', section: 'published' },
+      { label: 'Reports', section: 'reports' },
     ],
   },
 } satisfies Record<

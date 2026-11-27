@@ -5,7 +5,7 @@ import type { Job } from './types'
 
 export const jobsAdapter = createEntityAdapter<Job>()
 
-const initialState = jobsAdapter.getInitialState({ schemaVersion: 5 })
+const initialState = jobsAdapter.getInitialState({ schemaVersion: 7 })
 
 const jobsSlice = createSlice({
   name: 'jobs',

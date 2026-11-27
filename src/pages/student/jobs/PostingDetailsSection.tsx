@@ -49,12 +49,19 @@ function PostingDetailsSection({ job }: PostingDetailsSectionProps) {
           <DetailItem label="Salary" value={`$${job.minimumPay}/hr`} />
           <DetailItem
             label="Eligible years"
-            value={`${job.yearOfStudy} year`}
+            value={`${job.yearsOfStudy.join(', ')} year`}
           />
-          <DetailItem label="Eligible programs" value={job.program} />
+          <DetailItem
+            label="Eligible programs"
+            value={job.programs.join(', ')}
+          />
           <DetailItem
             label="Visa requirement"
-            value={job.requiresWorkPermit ? 'Required' : 'Any'}
+            value={
+              job.visaRequirement === 'International'
+                ? 'Required'
+                : job.visaRequirement
+            }
           />
         </Stack>
         <Divider sx={{ my: 1.75, borderColor: '#e1e5eb' }} />

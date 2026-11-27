@@ -119,9 +119,12 @@ export function filterJobs(
       filters.work_types.length === 0 || filters.work_types.includes(job.type)
     const matchesProgram =
       !normalizedProgram ||
-      job.program.toLowerCase().includes(normalizedProgram)
+      job.programs.some((program) =>
+        program.toLowerCase().includes(normalizedProgram),
+      )
     const matchesYear =
-      !filters.year_of_study || job.yearOfStudy === filters.year_of_study
+      !filters.year_of_study ||
+      job.yearsOfStudy.includes(filters.year_of_study)
     const matchesLocation =
       !normalizedLocation ||
       job.location.toLowerCase().includes(normalizedLocation)
@@ -129,7 +132,9 @@ export function filterJobs(
       filters.minimum_pay === null || job.minimumPay >= filters.minimum_pay
     const matchesPermit =
       filters.require_work_permit === null ||
-      job.requiresWorkPermit === filters.require_work_permit
+      job.visaRequirement === 'Any' ||
+      job.visaRequirement ===
+        (filters.require_work_permit ? 'International' : 'Canadian/PR')
     const matchesApplicationMethod =
       filters.application_method === 'any' ||
       job.quickApply === (filters.application_method === 'quick-apply')

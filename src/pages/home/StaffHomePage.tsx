@@ -1,5 +1,6 @@
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
-import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
+import PendingActionsOutlinedIcon from '@mui/icons-material/PendingActionsOutlined'
+import ReportProblemOutlinedIcon from '@mui/icons-material/ReportProblemOutlined'
 import DashboardLayout from '../../components/DashboardLayout'
 import NavigationTile from '../../components/NavigationTile'
 
@@ -7,14 +8,19 @@ function StaffHomePage() {
   return (
     <DashboardLayout title="Welcome - Career Centre Staff:">
       <NavigationTile
-        to="/staff/drafts"
-        icon={<DescriptionOutlinedIcon sx={{ fontSize: 58 }} />}
-        title="Drafts"
+        to="/staff/pending"
+        icon={<PendingActionsOutlinedIcon sx={{ fontSize: 58 }} />}
+        title="Pending Review"
       />
       <NavigationTile
-        to="/staff/published-postings"
+        to="/staff/published"
         icon={<CheckCircleIcon sx={{ fontSize: 58, color: '#3b9965' }} />}
-        title="Published Postings"
+        title="Active Postings"
+      />
+      <NavigationTile
+        to="/staff/reports"
+        icon={<ReportProblemOutlinedIcon sx={{ fontSize: 58, color: '#d29a1f' }} />}
+        title="Student Reports"
       />
     </DashboardLayout>
   )

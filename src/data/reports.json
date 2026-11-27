@@ -1,0 +1,26 @@
+[
+  {
+    "id": "report-1",
+    "subject": "Posting no longer accepting applications",
+    "jobId": "job-e",
+    "dateReported": "2026-11-21",
+    "details": "The employer's application page says this position is closed, but the deadline on Career Search has not passed yet. Is this opportunity still available?",
+    "resolved": false
+  },
+  {
+    "id": "report-2",
+    "subject": "Question about deadline",
+    "jobId": "job-a",
+    "dateReported": "2026-11-19",
+    "details": "Is the application deadline for this posting at the end of the day, or at a specific time?",
+    "resolved": false
+  },
+  {
+    "id": "report-3",
+    "subject": "Inaccurate information",
+    "jobId": "job-d",
+    "dateReported": "2026-11-16",
+    "details": "The posting lists Calgary as the location, but the job description mentions the role is based in Toronto. Which one is correct?",
+    "resolved": false
+  }
+]

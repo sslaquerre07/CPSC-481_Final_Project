@@ -6,12 +6,17 @@
     "company": "A Inc.",
     "postingDate": "2026-09-30",
     "applicationDeadline": "2026-11-15",
+    "startDate": "2027-01-04",
     "location": "Calgary",
     "saved": true,
-    "program": "Marketing",
-    "yearOfStudy": "3rd",
+    "programs": [
+      "Marketing"
+    ],
+    "yearsOfStudy": [
+      "3rd"
+    ],
     "minimumPay": 20,
-    "requiresWorkPermit": false,
+    "visaRequirement": "Any",
     "quickApply": true,
     "description": [
       "Support the marketing team with campaign planning, content development, and performance tracking.",
@@ -22,8 +27,15 @@
       "Strong written communication and organization skills.",
       "Comfortable working collaboratively in a hybrid environment."
     ],
-    "jobTags": ["Internship", "Hybrid"],
-    "requiredDocuments": ["Resume", "Cover Letter", "Transcript"]
+    "jobTags": [
+      "Internship",
+      "Hybrid"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Cover Letter",
+      "Transcript"
+    ]
   },
   {
     "id": "job-b",
@@ -32,12 +44,17 @@
     "company": "B Co.",
     "postingDate": "2026-09-26",
     "applicationDeadline": "2026-10-31",
+    "startDate": "2026-12-07",
     "location": "London",
     "saved": true,
-    "program": "Business",
-    "yearOfStudy": "4th",
+    "programs": [
+      "Business"
+    ],
+    "yearsOfStudy": [
+      "4th"
+    ],
     "minimumPay": 24,
-    "requiresWorkPermit": true,
+    "visaRequirement": "International",
     "quickApply": false,
     "description": [
       "Coordinate daily operations and help improve processes across the business.",
@@ -48,8 +65,14 @@
       "Clear written and verbal communication.",
       "Experience with office productivity tools."
     ],
-    "jobTags": ["Full-Time", "On-site"],
-    "requiredDocuments": ["Resume", "Transcript"]
+    "jobTags": [
+      "Full-Time",
+      "On-site"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Transcript"
+    ]
   },
   {
     "id": "job-c",
@@ -58,12 +81,17 @@
     "company": "C Ltd.",
     "postingDate": "2026-09-24",
     "applicationDeadline": "2026-11-30",
+    "startDate": "2027-01-11",
     "location": "Edmonton",
     "saved": false,
-    "program": "Communications",
-    "yearOfStudy": "2nd",
+    "programs": [
+      "Communications"
+    ],
+    "yearsOfStudy": [
+      "2nd"
+    ],
     "minimumPay": 18,
-    "requiresWorkPermit": false,
+    "visaRequirement": "Any",
     "quickApply": true,
     "description": [
       "Assist with communications projects, including preparing written materials and coordinating outreach.",
@@ -74,8 +102,14 @@
       "Strong writing and editing skills.",
       "Attention to detail and ability to meet deadlines."
     ],
-    "jobTags": ["Part-Time", "Hybrid"],
-    "requiredDocuments": ["Resume", "Cover Letter"]
+    "jobTags": [
+      "Part-Time",
+      "Hybrid"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Cover Letter"
+    ]
   },
   {
     "id": "job-d",
@@ -84,12 +118,17 @@
     "company": "Northstar Analytics",
     "postingDate": "2026-10-02",
     "applicationDeadline": "2026-11-21",
+    "startDate": "2027-01-04",
     "location": "Vancouver",
     "saved": false,
-    "program": "Statistics",
-    "yearOfStudy": "4th",
+    "programs": [
+      "Statistics"
+    ],
+    "yearsOfStudy": [
+      "4th"
+    ],
     "minimumPay": 27,
-    "requiresWorkPermit": false,
+    "visaRequirement": "Any",
     "quickApply": false,
     "description": [
       "Build recurring reports that summarize customer trends and operational performance.",
@@ -100,8 +139,14 @@
       "Ability to explain data clearly to nontechnical audiences.",
       "Strong attention to numerical accuracy."
     ],
-    "jobTags": ["Full-Time", "Data"],
-    "requiredDocuments": ["Resume", "Transcript"]
+    "jobTags": [
+      "Full-Time",
+      "Data"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Transcript"
+    ]
   },
   {
     "id": "job-e",
@@ -110,12 +155,17 @@
     "company": "Brightpath Studio",
     "postingDate": "2026-10-04",
     "applicationDeadline": "2026-11-28",
+    "startDate": "2027-05-03",
     "location": "Calgary",
     "saved": true,
-    "program": "Design",
-    "yearOfStudy": "3rd",
+    "programs": [
+      "Design"
+    ],
+    "yearsOfStudy": [
+      "3rd"
+    ],
     "minimumPay": 21,
-    "requiresWorkPermit": false,
+    "visaRequirement": "Any",
     "quickApply": true,
     "description": [
       "Support interview planning and synthesis for a team designing digital products.",
@@ -126,8 +176,15 @@
       "Organized approach to notes and qualitative findings.",
       "Clear written presentation skills."
     ],
-    "jobTags": ["Internship", "Hybrid", "Research"],
-    "requiredDocuments": ["Resume", "Cover Letter"]
+    "jobTags": [
+      "Internship",
+      "Hybrid",
+      "Research"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Cover Letter"
+    ]
   },
   {
     "id": "job-f",
@@ -136,12 +193,17 @@
     "company": "Prairie Restoration Group",
     "postingDate": "2026-10-01",
     "applicationDeadline": "2026-11-18",
+    "startDate": "2027-01-18",
     "location": "Lethbridge",
     "saved": false,
-    "program": "Environmental Science",
-    "yearOfStudy": "Graduate",
+    "programs": [
+      "Environmental Science"
+    ],
+    "yearsOfStudy": [
+      "Graduate"
+    ],
     "minimumPay": 22,
-    "requiresWorkPermit": true,
+    "visaRequirement": "International",
     "quickApply": false,
     "description": [
       "Collect field observations and samples for habitat restoration projects.",
@@ -152,8 +214,14 @@
       "Basic field-sampling and recordkeeping skills.",
       "Valid driver's license and reliable transportation."
     ],
-    "jobTags": ["Part-Time", "Field Work"],
-    "requiredDocuments": ["Resume", "Transcript"]
+    "jobTags": [
+      "Part-Time",
+      "Field Work"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Transcript"
+    ]
   },
   {
     "id": "job-g",
@@ -162,12 +230,17 @@
     "company": "Redwood Systems",
     "postingDate": "2026-10-05",
     "applicationDeadline": "2026-12-01",
+    "startDate": "2027-05-03",
     "location": "Toronto",
     "saved": true,
-    "program": "Computer Science",
-    "yearOfStudy": "3rd",
+    "programs": [
+      "Computer Science"
+    ],
+    "yearsOfStudy": [
+      "3rd"
+    ],
     "minimumPay": 25,
-    "requiresWorkPermit": true,
+    "visaRequirement": "International",
     "quickApply": true,
     "description": [
       "Test web application features and document reproducible defect reports.",
@@ -178,8 +251,15 @@
       "Comfort reading HTML and JavaScript.",
       "Curious, methodical, and attentive to edge cases."
     ],
-    "jobTags": ["Internship", "Remote", "Technology"],
-    "requiredDocuments": ["Resume", "Transcript"]
+    "jobTags": [
+      "Internship",
+      "Remote",
+      "Technology"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Transcript"
+    ]
   },
   {
     "id": "job-h",
@@ -188,12 +268,17 @@
     "company": "Summit City Events",
     "postingDate": "2026-09-29",
     "applicationDeadline": "2026-11-12",
+    "startDate": "2027-01-04",
     "location": "Edmonton",
     "saved": false,
-    "program": "Hospitality",
-    "yearOfStudy": "4th",
+    "programs": [
+      "Hospitality"
+    ],
+    "yearsOfStudy": [
+      "4th"
+    ],
     "minimumPay": 23,
-    "requiresWorkPermit": false,
+    "visaRequirement": "Any",
     "quickApply": false,
     "description": [
       "Coordinate venue schedules, supplier deliveries, and on-site setup plans.",
@@ -204,7 +289,14 @@
       "Professional communication and customer-service skills.",
       "Flexible availability for occasional evening events."
     ],
-    "jobTags": ["Full-Time", "On-site", "Events"],
-    "requiredDocuments": ["Resume", "Cover Letter"]
+    "jobTags": [
+      "Full-Time",
+      "On-site",
+      "Events"
+    ],
+    "requiredDocuments": [
+      "Resume",
+      "Cover Letter"
+    ]
   }
 ]
