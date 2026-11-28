@@ -105,6 +105,23 @@ function DraftEditor({ initialDraft, isSaved: initiallySaved }: DraftEditorProps
 
   const missingOnOtherTab = missing.filter((item) => item.tab !== tab)
 
+  // Discard sits apart from Save and is red, so the two are hard to confuse.
+  const draftButtons = (
+    <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
+      <Button style={{ textTransform: 'none' }} variant="outlined" color="error" onClick={() => setDiscardOpen(true)}>
+        Discard draft
+      </Button>
+      <Button style={{ textTransform: 'none' }} variant="outlined" onClick={handleSave} disabled={!hasUnsavedChanges}>
+        Save draft
+      </Button>
+    </Stack>
+  )
+  const publishButton = (
+    <Button style={{ textTransform: 'none' }} variant="contained" onClick={handlePublishClick} sx={{ bgcolor: '#304d72' }}>
+      Publish posting
+    </Button>
+  )
+
   return (
     <Container
       maxWidth={false}
@@ -123,9 +140,11 @@ function DraftEditor({ initialDraft, isSaved: initiallySaved }: DraftEditorProps
             { value: 'details', label: 'Posting Details' },
           ]}
         />
-        <Typography variant="caption" color="text.secondary">
-          Draft Mode
-        </Typography>
+        {tab === 'details' && (
+          <Typography variant="caption" color="text.secondary">
+            Draft Mode
+          </Typography>
+        )}
       </Stack>
 
       <Card variant="outlined" sx={{ borderColor: '#d5dde7', borderRadius: 1.5 }}>
@@ -188,20 +207,22 @@ function DraftEditor({ initialDraft, isSaved: initiallySaved }: DraftEditorProps
               justifyContent: 'space-between',
             }}
           >
-            <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
-              <Button style={{ textTransform: 'none' }} variant="outlined" color="error" onClick={() => setDiscardOpen(true)}>
-                Discard draft
-              </Button>
-              <Button style={{ textTransform: 'none' }} variant="outlined" onClick={handleSave} disabled={!hasUnsavedChanges}>
-                Save draft
-              </Button>
-              <Typography variant="caption" color="text.secondary">
-                {hasUnsavedChanges ? 'Save draft to keep your changes.' : 'All changes saved.'}
-              </Typography>
-            </Stack>
-            <Button style={{ textTransform: 'none' }} variant="contained" onClick={handlePublishClick} sx={{ bgcolor: '#304d72' }}>
-              Publish posting
-            </Button>
+            {tab === 'overview' ? (
+              <>
+                {draftButtons}
+                {publishButton}
+              </>
+            ) : (
+              <>
+                <Typography variant="caption" color="text.secondary">
+                  {hasUnsavedChanges ? 'Save draft to keep your changes.' : 'All changes saved.'}
+                </Typography>
+                <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+                  {draftButtons}
+                  {publishButton}
+                </Stack>
+              </>
+            )}
           </Stack>
         </CardContent>
       </Card>

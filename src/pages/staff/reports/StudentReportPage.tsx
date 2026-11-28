@@ -239,20 +239,20 @@ function StudentReportPage() {
             {!isLocked && (
               <Stack direction="row" spacing={4} sx={{ flexShrink: 0 }}>
                 <Button
-                  variant="outlined"
-                  disabled={!hasReply}
-                  onClick={() => setResolveOpen(true)}
-                  sx={{ textTransform: 'none', fontWeight: 600 }}
-                >
-                  Reply &amp; Resolve
-                </Button>
-                <Button
                   variant="contained"
                   disabled={!hasReply}
                   onClick={handleReply}
                   sx={{ bgcolor: '#304d72', textTransform: 'none', fontWeight: 600, px: 3 }}
                 >
                   Reply
+                </Button>
+                <Button
+                  variant="outlined"
+                  disabled={!hasReply}
+                  onClick={() => setResolveOpen(true)}
+                  sx={{ textTransform: 'none', fontWeight: 600 }}
+                >
+                  Reply &amp; Resolve
                 </Button>
               </Stack>
             )}

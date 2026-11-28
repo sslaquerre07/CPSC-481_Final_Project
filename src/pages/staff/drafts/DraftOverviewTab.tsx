@@ -190,11 +190,6 @@ function DraftOverviewTab({
           checked={draft.quickApply}
           onChange={(event) => set('quickApply', event.target.checked)}
         />
-        <Typography variant="caption" color="text.secondary">
-          {draft.quickApply
-            ? 'Students apply in Career Search with their saved documents.'
-            : 'Students apply on the employer’s site.'}
-        </Typography>
       </Stack>
 
       {draft.quickApply ? (

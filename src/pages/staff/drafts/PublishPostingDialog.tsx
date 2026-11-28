@@ -177,9 +177,6 @@ function PublishPostingDialog({
             <Typography variant="caption" color="text.secondary">
               {company} &nbsp;|&nbsp; {location}
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-              Students can now see this posting in Current Postings.
-            </Typography>
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2.5, justifyContent: 'center', gap: 1 }}>
             <Button style={{ textTransform: 'none' }} variant="contained" onClick={onGoToPosting} sx={{ bgcolor: '#304d72' }}>
