@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { Search } from '@mui/icons-material'
 import {
   Alert,
   Box,
   Container,
   InputAdornment,
+  Stack,
   TextField,
   Typography,
 } from '@mui/material'
@@ -19,6 +21,12 @@ interface StaffTablePageProps<Row>
   searchPlaceholder: string
   rows: readonly Row[]
   getSearchText: (row: Row) => string[]
+  /** Controls shown beside the search box, e.g. status filter chips. */
+  filters?: ReactNode
+  /** Primary action shown at the right of the toolbar. */
+  action?: ReactNode
+  /** Text shown under the table, before the result count. */
+  footnote?: ReactNode
 }
 
 export interface StaffNoticeState {
@@ -31,6 +39,9 @@ function StaffTablePage<Row>({
   searchPlaceholder,
   rows,
   getSearchText,
+  filters,
+  action,
+  footnote,
   ...tableProps
 }: StaffTablePageProps<Row>) {
   const location = useLocation()
@@ -83,27 +94,35 @@ function StaffTablePage<Row>({
           {notice}
         </Alert>
       )}
-      <TextField
-        size="small"
-        placeholder={searchPlaceholder}
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        slotProps={{
-          htmlInput: { 'aria-label': searchLabel },
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <Search fontSize="small" />
-              </InputAdornment>
-            ),
-          },
-        }}
-        sx={{
-          width: { xs: '100%', sm: 'min(36rem, 55vw)' },
-          mb: 2,
-          bgcolor: 'common.white',
-        }}
-      />
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        spacing={2}
+        useFlexGap
+        sx={{ mb: 2, alignItems: { xs: 'stretch', md: 'center' } }}
+      >
+        <TextField
+          size="small"
+          placeholder={searchPlaceholder}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          slotProps={{
+            htmlInput: { 'aria-label': searchLabel },
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search fontSize="small" />
+                </InputAdornment>
+              ),
+            },
+          }}
+          sx={{
+            width: { xs: '100%', md: 'min(28rem, 40vw)' },
+            bgcolor: 'common.white',
+          }}
+        />
+        {filters}
+        {action && <Box sx={{ ml: { md: 'auto' } }}>{action}</Box>}
+      </Stack>
       <Box sx={{ flex: '1 1 0', minHeight: 0, display: 'flex' }}>
         <SortableTable
           {...tableProps}
@@ -112,6 +131,15 @@ function StaffTablePage<Row>({
           maxHeight="100%"
         />
       </Box>
+      {footnote && (
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: 'block', mt: 1 }}
+        >
+          {footnote}
+        </Typography>
+      )}
       <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
         Showing {filteredRows.length} of {rows.length} results
       </Typography>

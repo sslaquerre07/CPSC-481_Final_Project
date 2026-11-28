@@ -15,7 +15,6 @@ export interface Job {
   company: string
   postingDate: string
   applicationDeadline: string
-  startDate: string
   location: string
   saved: boolean
   programs: string[]
@@ -27,6 +26,8 @@ export interface Job {
   qualifications: string[]
   jobTags: string[]
   requiredDocuments: RequiredDocument[]
+  applicationLink?: string
+  recruiterEmail?: string
 }
 
 export type JobsState = EntityState<Job, string> & { schemaVersion: number }

@@ -1,6 +1,6 @@
 const storageKey = 'cpsc-481-final-project:state'
-export const jobsStorageKey = `${storageKey}:jobs:v7`
-export const staffStorageKey = `${storageKey}:staff:v1`
+export const jobsStorageKey = `${storageKey}:jobs:v8`
+export const staffStorageKey = `${storageKey}:staff:v2`
 export const applicationsStorageKey = `${storageKey}:applications:v4`
 
 function isObject(value: unknown): value is Record<string, unknown> {

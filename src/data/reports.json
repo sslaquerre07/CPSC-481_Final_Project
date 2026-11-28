@@ -1,26 +1,131 @@
 [
   {
     "id": "report-1",
-    "subject": "Posting no longer accepting applications",
-    "jobId": "job-e",
-    "dateReported": "2026-11-21",
-    "details": "The employer's application page says this position is closed, but the deadline on Career Search has not passed yet. Is this opportunity still available?",
-    "resolved": false
+    "subject": "Inaccurate Info",
+    "jobId": "job-a",
+    "jobTitle": "Marketing Intern",
+    "dateReported": "2026-11-24",
+    "details": "Marketing Intern is listed as hybrid, but when I contacted the employer they said the role is fully on-site in Calgary. Can you confirm and update the posting so other students are not misled?",
+    "status": "Pending",
+    "comments": [
+      {
+        "id": "c-1-1",
+        "author": "Sam Johnson",
+        "role": "Student",
+        "timestamp": "2026-11-24T15:15:00",
+        "text": "The job tags for Marketing Intern say the internship is hybrid, but when I called the employer they said it's strictly on-site. Could you please update the posting to reflect this?"
+      },
+      {
+        "id": "c-1-2",
+        "author": "Alex Morgan",
+        "role": "University administrator",
+        "timestamp": "2026-11-25T09:15:00",
+        "text": "Thank you for flagging the location discrepancy. We have contacted the employer to confirm whether the role requires on-site attendance. The report will remain pending until the posting has been verified and corrected."
+      }
+    ]
   },
   {
     "id": "report-2",
-    "subject": "Question about deadline",
-    "jobId": "job-a",
-    "dateReported": "2026-11-19",
-    "details": "Is the application deadline for this posting at the end of the day, or at a specific time?",
-    "resolved": false
+    "subject": "Posting No Longer Open",
+    "jobId": "job-e",
+    "jobTitle": "UX Research Assistant",
+    "dateReported": "2026-11-21",
+    "details": "The employer's application page says this position is closed, but the deadline on Career Search has not passed yet. Is this opportunity still available?",
+    "status": "Pending",
+    "comments": [
+      {
+        "id": "c-2-1",
+        "author": "Hassan Ali",
+        "role": "Student",
+        "timestamp": "2026-11-21T11:40:00",
+        "text": "I prepared my resume and cover letter for this posting, but the employer's page says applications are closed. Is it still open?"
+      }
+    ]
   },
   {
     "id": "report-3",
-    "subject": "Inaccurate information",
+    "subject": "Salary Clarification",
     "jobId": "job-d",
-    "dateReported": "2026-11-16",
-    "details": "The posting lists Calgary as the location, but the job description mentions the role is based in Toronto. Which one is correct?",
-    "resolved": false
+    "jobTitle": "Data Reporting Analyst",
+    "dateReported": "2026-11-19",
+    "details": "The posting lists $27/hr, but the employer's site lists an annual salary. Which one is correct?",
+    "status": "Resolved",
+    "comments": [
+      {
+        "id": "c-3-1",
+        "author": "Priya Shah",
+        "role": "Student",
+        "timestamp": "2026-11-19T13:05:00",
+        "text": "The posting lists $27/hr, but the employer's site lists an annual salary. Which one is correct?"
+      },
+      {
+        "id": "c-3-2",
+        "author": "Alex Morgan",
+        "role": "University administrator",
+        "timestamp": "2026-11-20T10:30:00",
+        "text": "The employer confirmed the hourly rate of $27/hr is correct. The annual figure on their site is based on a full-time year. Thanks for checking!"
+      }
+    ]
+  },
+  {
+    "id": "report-4",
+    "subject": "Unclear Requirements",
+    "jobId": "job-g",
+    "jobTitle": "Software Quality Co-op",
+    "dateReported": "2026-11-17",
+    "details": "The qualifications don't say whether second-year students can apply. Is this co-op only for third-year students?",
+    "status": "Pending",
+    "comments": [
+      {
+        "id": "c-4-1",
+        "author": "Zaid Rahman",
+        "role": "Student",
+        "timestamp": "2026-11-17T16:20:00",
+        "text": "The qualifications don't say whether second-year students can apply. Is this co-op only for third-year students?"
+      }
+    ]
+  },
+  {
+    "id": "report-5",
+    "subject": "Apply Link Bug",
+    "jobId": "job-b",
+    "jobTitle": "Operations Coordinator",
+    "dateReported": "2026-11-12",
+    "details": "The Apply on employer site button took me to a page that doesn't exist.",
+    "status": "Resolved",
+    "comments": [
+      {
+        "id": "c-5-1",
+        "author": "Tina Nguyen",
+        "role": "Student",
+        "timestamp": "2026-11-12T09:50:00",
+        "text": "The Apply on employer site button took me to a page that doesn't exist."
+      },
+      {
+        "id": "c-5-2",
+        "author": "Alex Morgan",
+        "role": "University administrator",
+        "timestamp": "2026-11-13T14:05:00",
+        "text": "Thanks for reporting this. The employer moved their careers page and we've updated the link. It should work now."
+      }
+    ]
+  },
+  {
+    "id": "report-6",
+    "subject": "Duplicate Posting",
+    "jobId": "job-h",
+    "jobTitle": "Event Logistics Coordinator",
+    "dateReported": "2026-11-08",
+    "details": "I think this posting shows up twice in my search results.",
+    "status": "Closed",
+    "comments": [
+      {
+        "id": "c-6-1",
+        "author": "Ash Patel",
+        "role": "Student",
+        "timestamp": "2026-11-08T12:00:00",
+        "text": "I think this posting shows up twice in my search results."
+      }
+    ]
   }
 ]

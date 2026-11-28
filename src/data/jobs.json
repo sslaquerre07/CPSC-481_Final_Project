@@ -6,7 +6,6 @@
     "company": "A Inc.",
     "postingDate": "2026-09-30",
     "applicationDeadline": "2026-11-15",
-    "startDate": "2027-01-04",
     "location": "Calgary",
     "saved": true,
     "programs": [
@@ -44,7 +43,6 @@
     "company": "B Co.",
     "postingDate": "2026-09-26",
     "applicationDeadline": "2026-10-31",
-    "startDate": "2026-12-07",
     "location": "London",
     "saved": true,
     "programs": [
@@ -81,7 +79,6 @@
     "company": "C Ltd.",
     "postingDate": "2026-09-24",
     "applicationDeadline": "2026-11-30",
-    "startDate": "2027-01-11",
     "location": "Edmonton",
     "saved": false,
     "programs": [
@@ -118,7 +115,6 @@
     "company": "Northstar Analytics",
     "postingDate": "2026-10-02",
     "applicationDeadline": "2026-11-21",
-    "startDate": "2027-01-04",
     "location": "Vancouver",
     "saved": false,
     "programs": [
@@ -155,7 +151,6 @@
     "company": "Brightpath Studio",
     "postingDate": "2026-10-04",
     "applicationDeadline": "2026-11-28",
-    "startDate": "2027-05-03",
     "location": "Calgary",
     "saved": true,
     "programs": [
@@ -193,7 +188,6 @@
     "company": "Prairie Restoration Group",
     "postingDate": "2026-10-01",
     "applicationDeadline": "2026-11-18",
-    "startDate": "2027-01-18",
     "location": "Lethbridge",
     "saved": false,
     "programs": [
@@ -230,7 +224,6 @@
     "company": "Redwood Systems",
     "postingDate": "2026-10-05",
     "applicationDeadline": "2026-12-01",
-    "startDate": "2027-05-03",
     "location": "Toronto",
     "saved": true,
     "programs": [
@@ -268,7 +261,6 @@
     "company": "Summit City Events",
     "postingDate": "2026-09-29",
     "applicationDeadline": "2026-11-12",
-    "startDate": "2027-01-04",
     "location": "Edmonton",
     "saved": false,
     "programs": [

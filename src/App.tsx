@@ -9,11 +9,12 @@ import QuickApplyPage from './pages/student/quickApply/QuickApplyPage'
 import SettingsPage from './pages/student/settings/SettingsPage'
 import StudentHomePage from './pages/home/StudentHomePage'
 import ApplicationsPage from './pages/student/applications/ApplicationsPage'
-import PendingPostingsPage from './pages/staff/pending/PendingPostingsPage'
+import DraftsPage from './pages/staff/drafts/DraftsPage'
+import DraftPostingPage from './pages/staff/drafts/DraftPostingPage'
 import PublishedPostingsPage from './pages/staff/published/PublishedPostingsPage'
 import StudentReportsPage from './pages/staff/reports/StudentReportsPage'
 import StudentReportPage from './pages/staff/reports/StudentReportPage'
-import PostingReviewPage from './pages/staff/postings/PostingReviewPage'
+import PublishedPostingPage from './pages/staff/published/PublishedPostingPage'
 
 function App() {
   return (
@@ -49,16 +50,10 @@ function App() {
         <Route path="/staff">
           <Route index element={<StaffHomePage />} />
           <Route element={<PortalLayout view="staff" />}>
-            <Route path="pending" element={<PendingPostingsPage />} />
-            <Route
-              path="pending/:postingId"
-              element={<PostingReviewPage source="pending" />}
-            />
+            <Route path="drafts" element={<DraftsPage />} />
+            <Route path="drafts/:draftId" element={<DraftPostingPage />} />
             <Route path="published" element={<PublishedPostingsPage />} />
-            <Route
-              path="published/:postingId"
-              element={<PostingReviewPage source="published" />}
-            />
+            <Route path="published/:jobId" element={<PublishedPostingPage />} />
             <Route path="reports" element={<StudentReportsPage />} />
             <Route path="reports/:reportId" element={<StudentReportPage />} />
             <Route path="*" element={<Navigate to="/staff" replace />} />

@@ -36,6 +36,12 @@ function PublishedPostingsPage() {
           getSortValue: (job) => job.postingDate,
           renderCell: (job) => formatDate(job.postingDate),
         },
+        {
+          id: 'applicationDeadline',
+          label: 'Application Deadline (MM/DD/YY)',
+          getSortValue: (job) => job.applicationDeadline,
+          renderCell: (job) => formatDate(job.applicationDeadline),
+        },
       ]}
       actionColumn={{
         label: '',
@@ -45,8 +51,9 @@ function PublishedPostingsPage() {
             to={`/staff/published/${job.id}`}
             variant="outlined"
             size="small"
+            sx={{ textTransform: 'none' }}
           >
-            Edit
+            View
           </Button>
         ),
       }}

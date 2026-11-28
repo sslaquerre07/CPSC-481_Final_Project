@@ -30,7 +30,7 @@ const persistedStaff = loadState<StaffState>(staffStorageKey)
 const isValidPersistedJobs = (
   state: Partial<JobsState> | undefined,
 ): state is JobsState =>
-  state?.schemaVersion === 7 &&
+  state?.schemaVersion === 8 &&
   Array.isArray(state.ids) &&
   typeof state.entities === 'object' &&
   state.entities !== null
@@ -43,7 +43,7 @@ const isValidPersistedStaff = (
   state: Partial<StaffState> | undefined,
 ): state is StaffState =>
   state?.schemaVersion === staffSchemaVersion &&
-  Array.isArray(state.pendingPostings) &&
+  Array.isArray(state.drafts) &&
   Array.isArray(state.reports)
 
 export const store = configureStore({

@@ -1,45 +1,49 @@
 import type { VisaRequirement, YearOfStudy } from '../../types/job'
 import type { RequiredDocument } from '../user/types'
 
-export interface ScreeningChecklist {
-  legitimateCompany: boolean
-  payAndHoursStated: boolean
-  suitableForStudents: boolean
-}
-
-export interface PostingDraft {
+export interface DraftPosting {
+  id: string
+  dateReceived: string
   title: string
   company: string
   location: string
   salary: number | null
-  startDate: string
   applicationDeadline: string
-  description: string
-  requirements: string
-  jobTags: string[]
-  screening: ScreeningChecklist
   eligibleYears: YearOfStudy[]
   eligiblePrograms: string[]
   visaRequirement: VisaRequirement | null
+  quickApply: boolean
   requiredDocuments: RequiredDocument[]
+  recruiterEmail: string
+  applicationLink: string
+  description: string
+  requirements: string
+  jobTags: string[]
 }
 
-export interface PendingPosting extends PostingDraft {
+export type ReportStatus = 'Pending' | 'Resolved' | 'Closed'
+
+export interface ReportComment {
   id: string
-  dateReceived: string
+  author: string
+  role: 'Student' | 'University administrator'
+  timestamp: string
+  text: string
 }
 
 export interface StudentReport {
   id: string
   subject: string
   jobId: string
+  jobTitle: string
   dateReported: string
   details: string
-  resolved: boolean
+  status: ReportStatus
+  comments: ReportComment[]
 }
 
 export interface StaffState {
   schemaVersion: number
-  pendingPostings: PendingPosting[]
+  drafts: DraftPosting[]
   reports: StudentReport[]
 }

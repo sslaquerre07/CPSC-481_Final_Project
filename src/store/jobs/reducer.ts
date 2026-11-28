@@ -5,7 +5,7 @@ import type { Job } from './types'
 
 export const jobsAdapter = createEntityAdapter<Job>()
 
-const initialState = jobsAdapter.getInitialState({ schemaVersion: 7 })
+const initialState = jobsAdapter.getInitialState({ schemaVersion: 8 })
 
 const jobsSlice = createSlice({
   name: 'jobs',
@@ -18,6 +18,9 @@ const jobsSlice = createSlice({
       prepare: (job: Omit<Job, 'id'>) => ({
         payload: { ...job, id: nanoid() },
       }),
+    },
+    insertJob: (state, action: PayloadAction<Job>) => {
+      jobsAdapter.addOne(state, action.payload)
     },
     updateJob: (
       state,
@@ -37,5 +40,6 @@ const jobsSlice = createSlice({
   },
 })
 
-export const { addJob, removeJob, toggleSaved, updateJob } = jobsSlice.actions
+export const { addJob, insertJob, removeJob, toggleSaved, updateJob } =
+  jobsSlice.actions
 export default jobsSlice.reducer

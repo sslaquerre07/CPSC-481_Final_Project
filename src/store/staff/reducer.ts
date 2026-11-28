@@ -1,14 +1,20 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import pendingPostingsSeed from '../../data/pendingPostings.json'
+import draftsSeed from '../../data/drafts.json'
 import reportsSeed from '../../data/reports.json'
-import type { PendingPosting, StaffState, StudentReport } from './types'
+import type {
+  DraftPosting,
+  ReportComment,
+  ReportStatus,
+  StaffState,
+  StudentReport,
+} from './types'
 
-export const staffSchemaVersion = 1
+export const staffSchemaVersion = 2
 
 const initialState: StaffState = {
   schemaVersion: staffSchemaVersion,
-  pendingPostings: pendingPostingsSeed as PendingPosting[],
+  drafts: draftsSeed as DraftPosting[],
   reports: reportsSeed as StudentReport[],
 }
 
@@ -16,19 +22,36 @@ const staffSlice = createSlice({
   name: 'staff',
   initialState,
   reducers: {
-    removePendingPosting: (state, action: PayloadAction<string>) => {
-      state.pendingPostings = state.pendingPostings.filter(
-        (posting) => posting.id !== action.payload,
-      )
+    saveDraft: (state, action: PayloadAction<DraftPosting>) => {
+      const index = state.drafts.findIndex(({ id }) => id === action.payload.id)
+      if (index === -1) {
+        state.drafts.unshift(action.payload)
+      } else {
+        state.drafts[index] = action.payload
+      }
     },
-    resolveReport: (state, action: PayloadAction<string>) => {
-      const report = state.reports.find(({ id }) => id === action.payload)
+    removeDraft: (state, action: PayloadAction<string>) => {
+      state.drafts = state.drafts.filter(({ id }) => id !== action.payload)
+    },
+    addReportComment: (
+      state,
+      action: PayloadAction<{ reportId: string; comment: ReportComment }>,
+    ) => {
+      const report = state.reports.find(({ id }) => id === action.payload.reportId)
+      report?.comments.push(action.payload.comment)
+    },
+    setReportStatus: (
+      state,
+      action: PayloadAction<{ reportId: string; status: ReportStatus }>,
+    ) => {
+      const report = state.reports.find(({ id }) => id === action.payload.reportId)
       if (report) {
-        report.resolved = true
+        report.status = action.payload.status
       }
     },
   },
 })
 
-export const { removePendingPosting, resolveReport } = staffSlice.actions
+export const { addReportComment, removeDraft, saveDraft, setReportStatus } =
+  staffSlice.actions
 export default staffSlice.reducer

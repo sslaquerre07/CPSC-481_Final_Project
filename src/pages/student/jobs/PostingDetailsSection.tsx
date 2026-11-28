@@ -1,5 +1,6 @@
 import { Box, Card, CardContent, Divider, Stack, Typography } from '@mui/material'
 import type { Job } from '../../../store/jobs/types'
+import { formatYears } from '../../../types/job'
 
 interface DetailItemProps {
   label: string
@@ -49,7 +50,7 @@ function PostingDetailsSection({ job }: PostingDetailsSectionProps) {
           <DetailItem label="Salary" value={`$${job.minimumPay}/hr`} />
           <DetailItem
             label="Eligible years"
-            value={`${job.yearsOfStudy.join(', ')} year`}
+            value={formatYears(job.yearsOfStudy)}
           />
           <DetailItem
             label="Eligible programs"
@@ -70,10 +71,12 @@ function PostingDetailsSection({ job }: PostingDetailsSectionProps) {
             label="Application method"
             value={job.quickApply ? 'Quick Apply' : 'Employer site'}
           />
-          <DetailItem
-            label="Required documents"
-            value={formatRequiredDocuments(job.requiredDocuments)}
-          />
+          {job.requiredDocuments.length > 0 && (
+            <DetailItem
+              label="Required documents"
+              value={formatRequiredDocuments(job.requiredDocuments)}
+            />
+          )}
         </Stack>
       </CardContent>
     </Card>
